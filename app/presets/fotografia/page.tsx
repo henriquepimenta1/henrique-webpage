@@ -339,7 +339,7 @@ function FaqChat() {
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontFamily: "var(--font-ui)", fontWeight: 700, fontSize: 13, color: "var(--bark)" }}>Henrique</div>
               <div style={{ display: "flex", alignItems: "center", gap: 5, fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: ".08em", color: "var(--moss)" }}>
-                <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--moss)" }} />responde por email em até 48h
+                responde por email em até 48h
               </div>
             </div>
           </div>
