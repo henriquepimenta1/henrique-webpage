@@ -17,7 +17,7 @@ const PRICE_VISTA = "39,00";
 const PRICE_PARCEL = "5,19";
 const PRICE_N = "9";
 const CTA_URL = "https://pay.cakto.com.br/C4dmPFR";
-const TOTAL_PRESETS = 45;
+const TOTAL_PRESETS = 44;
 
 // Helper: monta path das imagens reais do preset
 const presetImg = (k: string) => `/images/presets/${k}.jpg`;
@@ -118,7 +118,7 @@ interface VsRow {
   paid: string;
 }
 const VS_ROWS: VsRow[] = [
-  { k: "Consistência entre fotos", free: "Cada foto vira uma versão diferente", paid: "Mesmo look em 100 fotos. Predictable." },
+  { k: "Consistência entre fotos", free: "Cada foto vira uma versão diferente", paid: "Mesmo look em 100 fotos, sem surpresa." },
   { k: "Feito pra natureza outdoor", free: "Genéricos, pensados pra Instagram", paid: "4 anos calibrando em montanha, dunas e mata." },
   { k: "Funciona em RAW", free: "Trava ou exagera, precisa retocar", paid: "Pontos de branco, shadows e HSL calibrados." },
   { k: "Licença comercial", free: "Quase nunca incluída", paid: "Pessoal + comercial — clientes, marcas, agências." },
@@ -339,7 +339,7 @@ function FaqChat() {
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontFamily: "var(--font-ui)", fontWeight: 700, fontSize: 13, color: "var(--bark)" }}>Henrique</div>
               <div style={{ display: "flex", alignItems: "center", gap: 5, fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: ".08em", color: "var(--moss)" }}>
-                <span style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--moss)" }} />online · responde em ~48h
+                responde por email em até 48h
               </div>
             </div>
           </div>
@@ -454,7 +454,8 @@ function HeroRedesigned() {
       onPointerDown={e => { if (!rawOk) return; interacting.current = true; setRev(e.clientX); }}
       onPointerMove={e => { if (interacting.current) setRev(e.clientX); }}
       onPointerUp={() => { interacting.current = false; }}
-      onPointerLeave={() => { interacting.current = false; }}>
+      onPointerLeave={() => { interacting.current = false; }}
+      onPointerCancel={() => { interacting.current = false; }}>
       <img className="pf-hero2-img" src={HERO_IMG} alt="" draggable={false} />
       {rawOk ? <img className="pf-hero2-raw" src={HERO_RAW} alt="" draggable={false} onError={() => setRawOk(false)} /> : null}
       {rawOk ? (
@@ -510,7 +511,7 @@ function AboutAuthor() {
             <p style={{ margin: 0 }}>Estes {TOTAL_PRESETS} presets são esse olhar. A mesma cor que levei pra Lençóis, Itatiaia, Huayhuash e Atacama — calibrada em campo, não em estúdio, pronta pro seu Lightroom.</p>
           </div>
           <div className="pf-about-stats">
-            {[["5+", "anos em campo"], ["50+", "destinos"], [String(TOTAL_PRESETS), "presets"]].map(([n, l]) => (
+            {[["4", "anos em campo"], ["50+", "destinos"], [String(TOTAL_PRESETS), "presets"]].map(([n, l]) => (
               <div key={l} style={{ padding: "14px 22px", borderRight: "1px solid rgba(0,0,0,.18)" }}>
                 <div style={{ fontFamily: "var(--font-ui)", fontWeight: 700, fontSize: "clamp(22px,3vw,30px)", letterSpacing: "-.03em", color: "var(--canvas)", lineHeight: 1 }}>{n}</div>
                 <div style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: ".16em", textTransform: "uppercase", color: "rgba(255,255,255,.7)", marginTop: 4 }}>{l}</div>
@@ -680,7 +681,8 @@ export default function PresetsFotografiaPage() {
           .pf-mdc-title{font-size:30px}
           .pf-sticky-spacer{height:72px}
           .pf-hero2{height:auto;min-height:88vh;display:flex;flex-direction:column}
-          .pf-hero2-raw,.pf-hero2-divider,.pf-hero2-lbl,.pf-hero2-handle{display:none}
+          .pf-hero2-lbl{top:22%}
+          .pf-hero2-handle{top:30%}
           .pf-hero2-img{position:absolute}
           .pf-hero2-grad{background:linear-gradient(0deg,rgba(20,14,8,.92) 0%,rgba(20,14,8,.25) 46%,rgba(20,14,8,.08) 100%)}
           .pf-hero2-bottom{position:relative;margin-top:auto}
@@ -723,7 +725,7 @@ export default function PresetsFotografiaPage() {
 
         {/* ═══ CREDIBILIDADE ═══ */}
         <section style={{ borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)", display: "grid", gridTemplateColumns: "repeat(4,1fr)", background: "#100E0C" }}>
-          {[{ v: "4 anos", k: "em campo" }, { v: "45", k: "presets" }, { v: "LR", k: "Classic · CC · Mobile" }, { v: "14d", k: "garantia" }].map((s, i) => (
+          {[{ v: "4 anos", k: "em campo" }, { v: String(TOTAL_PRESETS), k: "presets" }, { v: "LR", k: "Classic · CC · Mobile" }, { v: "14d", k: "garantia" }].map((s, i) => (
             <div key={i} style={{ padding: "14px 6px", borderLeft: i === 0 ? "none" : "1px solid var(--line)", textAlign: "center" }}>
               <div style={{ fontFamily: "var(--font-ui)", fontSize: "clamp(14px,3.5vw,20px)", fontWeight: 700, letterSpacing: "-.01em", color: "var(--bark)", marginBottom: 2 }}>{s.v}</div>
               <div style={{ fontFamily: "var(--font-mono)", fontSize: "clamp(7px,1.8vw,9px)", letterSpacing: ".1em", textTransform: "uppercase", color: "var(--stone)", lineHeight: 1.2 }}>{s.k}</div>
